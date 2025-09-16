@@ -1,0 +1,66 @@
+;
+; ScoutCoreMini.inf - File System Mini-Filter (Activity Monitor)
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = ActivityMonitor
+ClassGuid   = {B86DFF51-A31E-4BAC-B3CF-E8CFE75C9FC2}
+Provider    = %ManufacturerName%
+DriverVer   = 07/01/2024,1.0.0.0
+PnpLockdown = 1
+CatalogFile = ScoutCoreMini.cat
+
+[DestinationDirs]
+DefaultDestDir = 12  ; %windir%\System32\drivers
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+ScoutCoreMini.sys = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+[Standard.NTamd64]
+%ServiceName% = Install, FLT\ScoutCoreMini
+
+;---------------------- Install section ----------------------
+[Install]
+CopyFiles = DriverCopy
+
+[DriverCopy]
+ScoutCoreMini.sys
+
+[Install.Services]
+AddService = %ServiceName%, 0x00000002, ServiceInstall, EventLogInstall
+
+;---------------------- Service (driver) ----------------------
+[ServiceInstall]
+DisplayName    = %ServiceName%
+ServiceType    = 2                 ; SERVICE_FILE_SYSTEM_DRIVER
+StartType      = 3                 ; SERVICE_DEMAND_START
+ErrorControl   = 1
+ServiceBinary  = %12%\ScoutCoreMini.sys
+LoadOrderGroup = "FSFilter Activity Monitor"
+AddReg         = AddRegistry       ; ← ここでレジストリを追加
+
+; ミニフィルタのインスタンス設定
+[AddRegistry]
+HKR, "Instances", "DefaultInstance", 0x00000000, "ScoutCoreMini Instance"
+HKR, "Instances\ScoutCoreMini Instance", "Altitude", 0x00000000, "370030" ; ←検証用の仮値
+HKR, "Instances\ScoutCoreMini Instance", "Flags",    0x00010001, 0
+
+;---------------------- Event Log ----------------------
+[EventLogInstall]
+AddReg = EventLogAddReg
+
+[EventLogAddReg]
+HKR, "System\CurrentControlSet\Services\EventLog\System\%ServiceName%", "TypesSupported", 0x00010001, 7
+
+;---------------------- Strings ----------------------
+[Strings]
+ManufacturerName = "YourCompany"
+ServiceName      = "ScoutCoreMini"
+DiskName         = "ScoutCoreMini Installation Disk"
