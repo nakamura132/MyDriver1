@@ -98,10 +98,10 @@
     <FilesToPackage Include="$(TargetPath)" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\MyDriver1\Driver.h" />
+    <ClInclude Include="Driver.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\MyDriver1\Driver.c" />
+    <ClCompile Include="Driver.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

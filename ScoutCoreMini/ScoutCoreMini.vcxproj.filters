@@ -24,12 +24,12 @@
     </Inf>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\MyDriver1\Driver.h">
+    <ClInclude Include="Driver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\MyDriver1\Driver.c">
+    <ClCompile Include="Driver.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
